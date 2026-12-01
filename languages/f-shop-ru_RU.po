@@ -4187,3 +4187,15 @@ msgstr "Товар удален из вашего списка сравнени�
 
 msgid "Item &laquo;%product%&raquo; successfully added to comparison list."
 msgstr "Товар &laquo;%product%&raquo; успешно добавлен в список сравнения."
+
+msgid "Stock status"
+msgstr "Статус наличия"
+
+msgid "Automatically (by stock quantity)"
+msgstr "Автоматически (по остатку)"
+
+msgid "Out of stock"
+msgstr "Нет в наличии"
+
+msgid "Manually set the availability status. \"Automatically\" uses the stock quantity field."
+msgstr "Ручная установка статуса наличия. \"Автоматически\" — по полю остатка."

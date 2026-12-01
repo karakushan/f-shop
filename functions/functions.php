@@ -1099,10 +1099,60 @@ if (!function_exists('fs_in_stock')) {
     {
         $product_id = fs_get_product_id($product_id);
 
+        $status = fs_get_manual_stock_status($product_id);
+        if ($status !== '') {
+            return $status === 'instock';
+        }
+
         $stock = get_post_meta($product_id, FS_Config::get_meta('remaining_amount'), true);
 
         return (is_numeric($stock) && intval($stock) > 0) || $stock == '';
     }
+}
+
+/**
+ * Returns the manually selected stock status of the product.
+ *
+ * @param int $product_id Product ID.
+ *
+ * @return string One of 'instock', 'onorder', 'outofstock' or empty string (automatic).
+ */
+function fs_get_manual_stock_status($product_id = 0)
+{
+    $product_id = fs_get_product_id($product_id);
+    $status = (string) get_post_meta($product_id, FS_Config::get_meta('stock_status'), true);
+
+    return in_array($status, ['instock', 'onorder', 'outofstock'], true) ? $status : '';
+}
+
+/**
+ * Returns the resulting stock status of the product.
+ *
+ * @param int $product_id Product ID.
+ *
+ * @return string One of 'instock', 'onorder', 'outofstock'.
+ */
+function fs_get_stock_status($product_id = 0)
+{
+    $product_id = fs_get_product_id($product_id);
+    $status = fs_get_manual_stock_status($product_id);
+    if ($status === '') {
+        $status = fs_in_stock($product_id) ? 'instock' : 'outofstock';
+    }
+
+    return apply_filters('fs_stock_status', $status, $product_id);
+}
+
+/**
+ * Checks whether the product is available on order.
+ *
+ * @param int $product_id Product ID.
+ *
+ * @return bool
+ */
+function fs_is_on_order($product_id = 0)
+{
+    return fs_get_stock_status($product_id) === 'onorder';
 }
 
 /**

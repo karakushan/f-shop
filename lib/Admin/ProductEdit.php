@@ -127,6 +127,17 @@ class ProductEdit
 
                     $product_fields['sku']['key'] => $product_fields['sku'],
                     $product_fields['quantity']['key'] => $product_fields['quantity'],
+                    FS_Config::get_meta('stock_status') => [
+                        'label' => __('Stock status', 'f-shop'),
+                        'type' => 'select',
+                        'options' => [
+                            '' => __('Automatically (by stock quantity)', 'f-shop'),
+                            'instock' => __('In stock', 'f-shop'),
+                            'onorder' => __('On order', 'f-shop'),
+                            'outofstock' => __('Out of stock', 'f-shop'),
+                        ],
+                        'help' => __('Manually set the availability status. "Automatically" uses the stock quantity field.', 'f-shop'),
+                    ],
                     FS_Config::get_meta('currency') => [
                         'label' => __('Item Currency', 'f-shop'),
                         'on' => (bool) fs_option('multi_currency_on'),

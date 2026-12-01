@@ -559,6 +559,7 @@ class FS_Config {
 			'currency'          => 'fs_currency',
 			'sku'               => 'fs_articul',
 			'remaining_amount'  => 'fs_remaining_amount',
+			'stock_status'      => 'fs_stock_status',
 			'gallery'           => 'fs_galery',
 			'related_products'  => 'fs_related_products',
 			'vendor'            => 'fs_vendor',

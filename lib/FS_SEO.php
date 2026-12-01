@@ -350,7 +350,7 @@ class FS_SEO {
 			],
 			"offers"          => [
 				"@type"                   => "Offer",
-				"availability"            => fs_in_stock() ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+				"availability"            => fs_in_stock() ? "https://schema.org/InStock" : ( fs_is_on_order() ? "https://schema.org/BackOrder" : "https://schema.org/OutOfStock" ),
 				"price"                   => fs_get_price(),
 				"priceCurrency"           => fs_option( 'fs_currency_code', 'UAH' ),
 				"url"                     => get_the_permalink(),
