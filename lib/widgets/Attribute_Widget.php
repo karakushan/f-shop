@@ -300,10 +300,11 @@ class Attribute_Widget extends \WP_Widget
 		$current_category_id = ($current_category && isset($current_category->term_id)) ? (int) $current_category->term_id : 0;
 		$attr_group       = get_term($instance['fs_att_group']);
 	?>
+		<?php // Keep ">" escaped (&gt;) in the attributes below: some HTML parsers (e.g. EWWW Image Optimizer) cut a tag at the first raw ">". ?>
 		<ul x-data="{attributes: [], loaded:false }"
 			x-init="Alpine.store('FS')?.getCategoryAttributes(<?php echo (int) $instance['fs_att_group'] ?>,<?php echo $current_category_id ?>)
-            .then( (r) =>{ if(r.success===true) {attributes=r.data.attributes;} } )
-            .finally(()=> loaded=true);">
+            .then( (r) =&gt;{ if(r.success===true) {attributes=r.data.attributes;} } )
+            .finally(()=&gt; loaded=true);">
 			<div class="fs-loader-block" :style="{'display':!loaded?'flex':'none'}" style="display:none;">
 				<img src="<?php echo esc_url(FS_PLUGIN_URL) ?>/assets/img/loader-circle.svg" alt="loader">
 			</div>
@@ -317,7 +318,7 @@ class Attribute_Widget extends \WP_Widget
                 }
             },
             updateUrl: function() {
-                setTimeout(() => {
+                setTimeout(() =&gt; {
                     const currentUrl = new URL(this.baseUrl);
                     currentUrl.searchParams.set('filter', [...new Set(this.selectedAtts)].join(','));
                     window.location.href = currentUrl;
