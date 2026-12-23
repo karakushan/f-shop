@@ -256,25 +256,26 @@ class Attribute_Widget extends \WP_Widget
             // No cache - will need AJAX to fetch data
             echo '<ul class="fs-attribute-widget" x-data="{attributes: [], loaded: false }"
                 x-init="Alpine.store(\'FS\')?.getCategoryAttributes(' . $attribute_id . ', ' . $category_id . ')
-                .then( (r) =>{ if(r.success===true) {attributes=r.data.attributes;} } )
-                .finally(()=> loaded=true);">';
+                .then( (r) =&gt;{ if(r.success===true) {attributes=r.data.attributes;} } )
+                .finally(()=&gt; loaded=true);">';
         } ?>
 			<div class="fs-loader-block" :style="{'display':!loaded?'flex':'none'}" style="display:none;">
 				<img src="<?php echo esc_url(FS_PLUGIN_URL); ?>/assets/img/loader-circle.svg" alt="loader">
 			</div>
+			<?php // ">" inside the attributes must stay escaped (&gt;): EWWW Image Optimizer cuts tags at the first raw ">". ?>
 			<div x-data="{
             baseUrl: '<?php echo esc_url(site_url($_SERVER['REQUEST_URI'])); ?>',
             selectedAtts: [],
             init() {
                 const params = new URLSearchParams(window.location.search);
                 if(params.get('filter')) {
-                    this.selectedAtts = params.get('filter').split(',').map(id => id.toString());
+                    this.selectedAtts = params.get('filter').split(',').map(id =&gt; id.toString());
                 }
             },
             updateUrl: function() {
-                setTimeout(() => {
+                setTimeout(() =&gt; {
                     const currentUrl = new URL(this.baseUrl);
-                    if(this.selectedAtts.length > 0) {
+                    if(this.selectedAtts.length &gt; 0) {
                     currentUrl.searchParams.set('filter', [...new Set(this.selectedAtts)].join(','));
                     } else {
                         currentUrl.searchParams.delete('filter');
